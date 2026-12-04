@@ -39,6 +39,11 @@ MODELS = [  # run, checkpoint, species, what it is in the paper
     ('maize_row_ft_e1', 'checkpoints/checkpoint_epoch_100.pth', 'maize', 'Stage 3: row-occlusion fine-tuning on simulated rows'),
     ('maize_row_iso_e1', 'checkpoints/checkpoint_epoch_100.pth', 'maize', 'Isolated control (same schedule as Stage 3, isolated plants)'),
     ('maize_real_ft', 'best_model.pth', 'maize', 'Row fine-tuned model further trained on rows of real plants (Table 3)'),
+    # the field rows (supplement, Tables S21 / S22, Figs. S4 / S5 / S10 / S11); added 2026-12-04 (user: 'add the field fine-tune weights also')
+    ('maize_real_ft_f1000', 'best_model.pth', 'maize', 'Row fine-tuned model further trained on the field rows (Table S21, Figs. S4 / S10)'),
+    ('sorghum_real_ft_f1000', 'best_model.pth', 'sorghum', 'Row fine-tuned model further trained on the field rows (Table S21)'),
+    ('sorghum_real_ft_f1000_count', 'best_model.pth', 'sorghum', 'The same with leaf-slot training: writes a leaf count (Table S21)'),
+    ('sorghum_real_ft_f1000_count2', 'best_model.pth', 'sorghum', 'The same with leaf-slot training and single-stream batches (Tables S21 / S22, Figs. S5 / S11)'),
 ]
 
 
