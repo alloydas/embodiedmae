@@ -155,3 +155,7 @@ token carries the height target verbatim. Features are cached under `outputs/_pr
   visible the decoder is out of distribution.
 - Sorghum and maize keep separate loaders and parameter layouts (`N_PARAMS` 9 vs 14, 24 vs 28 leaf tokens,
   8,196 vs 8,192 points).
+
+## License
+
+Apache License 2.0; see `LICENSE`.

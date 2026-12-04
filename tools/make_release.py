@@ -181,6 +181,7 @@ if bad or missing or unresolved:
 for d in ('data', 'outputs', 'reports'):
     (OUT / d).mkdir(); (OUT / d / '.gitkeep').touch()
 shutil.copy(SRC / 'tools' / 'release_README.md', OUT / 'README.md')
+shutil.copy(SRC / 'tools' / 'hf_release' / 'LICENSE', OUT / 'LICENSE')          # Apache-2.0 (user, 2026-12-04)
 (OUT / '.gitignore').write_text('__pycache__/\n*.pyc\nwandb/\n*.pth\n*.npz\n'
                                  'data/*\n!data/.gitkeep\noutputs/*\n!outputs/.gitkeep\nreports/*\n!reports/.gitkeep\n')
 (OUT / 'environment.yml').write_text('''name: cropcode
