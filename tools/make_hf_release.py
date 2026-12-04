@@ -146,6 +146,7 @@ if __name__ == '__main__':
     for f in ('embodied_mae.py', 'embodied_mae_4m.py', 'embodied_mae_4m_maize.py', 'pc_sinkhorn.py'):
         shutil.copyfile(RELEASE / f, OUT / 'cropcode_model' / f)
     shutil.copyfile(R / 'tools/hf_release/inference.py', OUT / 'inference.py')
+    shutil.copyfile(R / 'tools/hf_release/LICENSE', OUT / 'LICENSE')                  # Apache-2.0, canonical text
     (OUT / 'requirements.txt').write_text('torch>=2.1\nnumpy\nsafetensors\n')
     # models
     cfgs = {}

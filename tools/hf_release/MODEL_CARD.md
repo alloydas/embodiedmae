@@ -1,4 +1,5 @@
 ---
+license: apache-2.0
 library_name: pytorch
 tags:
 - plant-phenotyping
@@ -83,5 +84,9 @@ Rows: all three streams in, and for the isolated plants each stream alone. Full 
   models write 24 leaf slots and derive the count from the stem length, as in the simulated plants.
 - Synthetic training data: 15,000 procedurally generated plants per species, ten views each. Field rows: real
   plants (maize: 520 scanned plants; sorghum: 51 scans), split by plant for fine-tuning and testing.
+
+## License
+
+The models, code and samples in this repository are released under the Apache License 2.0 (`LICENSE`).
 
 `SHA256SUMS` lists a checksum for every file.
