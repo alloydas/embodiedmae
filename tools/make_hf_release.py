@@ -148,6 +148,8 @@ if __name__ == '__main__':
     shutil.copyfile(R / 'tools/hf_release/inference.py', OUT / 'inference.py')
     shutil.copyfile(R / 'tools/hf_release/LICENSE', OUT / 'LICENSE')                  # Apache-2.0, canonical text
     (OUT / 'requirements.txt').write_text('torch>=2.1\nnumpy\nsafetensors\n')
+    (OUT / '.gitattributes').write_text(''.join(f'*.{e} filter=lfs diff=lfs merge=lfs -text\n' for e in
+        ('safetensors', 'npz', 'ply', 'pcd', 'png', 'bin', 'pt', 'pth')))   # the hub rejects binary files outside LFS/xet (.pcd is not in its defaults)
     # models
     cfgs = {}
     for name, (run, ck, sp, what, _) in MODELS.items():

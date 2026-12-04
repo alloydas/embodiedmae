@@ -156,6 +156,11 @@ token carries the height target verbatim. Features are cached under `outputs/_pr
 - Sorghum and maize keep separate loaders and parameter layouts (`N_PARAMS` 9 vs 14, 24 vs 28 leaf tokens,
   8,196 vs 8,192 points).
 
+## Models
+
+The six inference models (sorghum and maize: single-plant generalist, row fine-tune, field fine-tune), with
+sample inputs and a standalone inference script, are on Hugging Face: <https://huggingface.co/anonymoussubmission257/CropCode>.
+
 ## License
 
 Apache License 2.0; see `LICENSE`.

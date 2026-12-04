@@ -15,7 +15,8 @@ tags:
 Models from the CropCode paper for sorghum and maize. Each model reads a photograph, a depth image and a point
 cloud of a plant (any one of them is enough) and writes the plant's point cloud and its procedural parameters:
 plant height, leaf count and one record per leaf. This repository holds the six models meant for use, sample
-inputs for each, and a short script that runs them. Training and evaluation code is in the code repository.
+inputs for each, and a short script that runs them. Training and evaluation code:
+<https://anonymous.4open.science/r/CropCode>.
 
 ## Models
 
