@@ -161,6 +161,14 @@ token carries the height target verbatim. Features are cached under `outputs/_pr
 The six inference models (sorghum and maize: single-plant generalist, row fine-tune, field fine-tune), with
 sample inputs and a standalone inference script, are on Hugging Face: <https://huggingface.co/anonymoussubmission257/CropCode>.
 
+All 14 checkpoints behind the paper's results (pretrained, distilled, row fine-tuned, isolated controls, real-row and
+field fine-tunes, both species) are at <https://huggingface.co/anonymoussubmission257/CropCode-checkpoints>, in the `outputs/<run>/` layout this code reads. From the
+repository root:
+
+```bash
+hf download anonymoussubmission257/CropCode-checkpoints --include "outputs/*" --local-dir .
+```
+
 ## License
 
 Apache License 2.0; see `LICENSE`.

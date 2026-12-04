@@ -98,11 +98,29 @@ if __name__ == '__main__':
             sums.append(f'{h.hexdigest()}  {f.relative_to(OUT)}')
     (OUT / 'SHA256SUMS').write_text('\n'.join(sums) + '\n')
     tbl = '\n'.join(f'| {sp} | `outputs/{run}/{ck}` | {ep} | {what} | {size / 1e6:.0f} MB |' for sp, run, ck, ep, n, size, what in rows)
-    (OUT / 'README.md').write_text(f"""# CropCode model weights
+    (OUT / 'README.md').write_text(f"""---
+license: apache-2.0
+library_name: pytorch
+tags:
+- plant-phenotyping
+- point-cloud
+- 3d-reconstruction
+- multimodal
+- masked-autoencoder
+- agriculture
+---
 
-Weights of the models behind the paper's results, one folder per run, in the layout the code reads: copy (or link) the
-`outputs/` folder into the repository root, and every command in the repository README that names
-`outputs/<run>/...` runs as written. Each run folder holds the run's `config.json` (every constructor setting the loaders
+# CropCode checkpoints
+
+Weights of the models behind the paper's results, one folder per run, in the layout the training and evaluation
+code reads (<https://anonymous.4open.science/r/CropCode>). From the root of the code repository:
+
+    hf download anonymoussubmission257/CropCode-checkpoints --include "outputs/*" --local-dir .
+
+and every command in the code README that names `outputs/<run>/...` runs as written. For inference only, with
+samples and a standalone script, see <https://huggingface.co/anonymoussubmission257/CropCode>.
+
+Each run folder holds the run's `config.json` (every constructor setting the loaders
 read) and the checkpoint, which contains only the model weights (`model_state_dict`, fp32) and the epoch.
 All models are ViT-Base (114 M parameters).
 
@@ -115,7 +133,13 @@ Example (sorghum, row fine-tuned model on the simulated test rows):
     python eval/eval_row.py --species sorghum --run sorghum_row_ft --ckpt checkpoints/checkpoint_epoch_100.pth --split test
 
 Integrity: `sha256sum -c SHA256SUMS`.
+
+## License
+
+Apache License 2.0; see `LICENSE`.
 """)
+    shutil.copyfile(R / 'tools/hf_release/LICENSE', OUT / 'LICENSE')
+    (OUT / '.gitattributes').write_text(''.join(f'*.{e} filter=lfs diff=lfs merge=lfs -text\n' for e in ('pth', 'pt', 'safetensors', 'bin')))
     txt = '\n'.join(p.read_text() for p in (OUT / 'README.md', OUT / 'SHA256SUMS'))
     assert not MR.FORBIDDEN.search(txt)
     print('wrote', OUT, f'{sum(r[5] for r in rows) / 1e9:.2f} GB', flush=True)
