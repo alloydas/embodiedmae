@@ -24,7 +24,8 @@ ROOT_FILES = ['embodied_mae.py', 'embodied_mae_4m.py', 'embodied_mae_4m_maize.py
 EVAL_FILES = ['linear_probe', 'linear_probe_maize', 'regime1_eval', 'eval_row', 'pc_fscore', 'pc_fscore_maize',
               'real_rows', 'eval_real_rows']
 SPLIT_FILES = ['data_split/assignment.csv', 'data_split/features.csv', 'data_split/leaf_width_targets.csv',
-               'data_split/maize_view_elevation.csv.gz']                     # data read by the loaders and probes
+               'data_split/maize_view_elevation.csv.gz',
+               'data_split/e10_real_split_field1000.csv', 'data_split/e10_real_split_sorghum_field1000.csv']   # field rows, split by plant                     # data read by the loaders and probes
 CONFIGS = '''4m_pretrain15k_d2_sink e2_pc_d2 e2_pcrgb_d2 e2_pcrgbd_d2 e2_pcrgbdt_d2 e2_pcd_d2 e2_pct_d2 e2_pcrgbt_d2 e2_pcdt_d2
 e2_pcrgbdt_tg_d2 e2_pcrgbdt_tg40_d2 e2_pcrgbdt_tg100_d2 e3_1k_d2 e3_3k_d2 e3_10k_d2 e4_small_d2 e4_large_d2 e5_topdown_d2
 e5_horizon_d2 e5_single_d2 e8_supervised_d2 4m_distill_15k_all_d2 4m_distill_15k_rgb2pc_full_d2 4m_distill_15k_rgb2pc_smr50_d2
@@ -44,6 +45,8 @@ PATHS = [('/work/mech-ai-scratch/alloy/shorgum_data/new_data_50K/Sorghum_15K', '
          ('/work/mech-ai-scratch/alloy/Maize_1', 'data/Maize'), ('/work/hdd/bepk/adas14/Maize', 'data/Maize'),
          ('/work/nvme/bepk/adas14/Maize', 'data/Maize'), ('/work/mech-ai-scratch/alloy/Maize', 'data/Maize'),
          ('/work/mech-ai/alloydas/maize_row', 'data/maize_row'), ('/work/mech-ai/alloydas/sorghum_row', 'data/sorghum_row'),
+         ('/work/mech-ai/alloy/Sorghum_Field_1000', 'data/Sorghum_Field_1000'), ('/work/mech-ai/alloy/{Maize,Sorghum}_Field_1000', 'data/{Maize,Sorghum}_Field_1000'),
+         ('/work/mech-ai/alloy/Maize_Field_1000', 'data/Maize_Field_1000'),
          ('/work/mech-ai/alloydas/embodiedmae_outputs', 'outputs'), ('/work/mech-ai-scratch/alloy/e8_weights', 'weights'),
          ('/work/mech-ai-scratch/alloy/MultiMAE', 'third_party/MultiMAE'),
          ('/work/mech-ai-scratch/alloy/embodiedmae/', ''), ('/work/mech-ai-scratch/alloy/embodiedmae', '.'),

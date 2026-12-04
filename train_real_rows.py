@@ -122,7 +122,7 @@ if not run_dir.exists():
     real = pathlib.Path(a.out_root) / a.run if not a.smoke else pathlib.Path(a.out_root) / '_smoke' / a.run
     real.mkdir(parents=True, exist_ok=True)
     if a.smoke: run_dir = real
-    else: run_dir.symlink_to(real)
+    elif real.resolve() != run_dir.resolve(): run_dir.symlink_to(real.resolve())   # out-root elsewhere: link it under outputs/
 (run_dir / 'checkpoints').mkdir(parents=True, exist_ok=True)
 split.to_csv(run_dir / 'split.csv', index=False)
 if not a.smoke:

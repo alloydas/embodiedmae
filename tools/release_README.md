@@ -51,7 +51,14 @@ data/Maize/{train,val,test}/plant_<plant>_<view>/
 data/sorghum_row/{train,val,test}/Sorghum_<plant>/   and   data/maize_row/{train,val,test}/plant_<plant>/
     row.json  theta_<yaw>/shot_<k>/{rgba,depth,gt_rgba,gt_depth}.png
     pointcloud_cam.ply  gt_pointcloud_cam.ply  camera_pose.json  <parameter file>
+data/e10_field_1000/{maize,sorghum}/{png,pcd,csv}/     field rows of real plants, one item per camera stop:
+    <row>_seed1_stop<k>_full.png  (photograph)   <row>_seed1_stop<k>.pcd  (labelled cloud)   <row>_seed1_*.csv  (plant table)
+data/Sorghum_Field_1000/design/field_design_sorghum_3000.csv   sorghum replica -> scan map (the split unit)
 ```
+
+The field rows hold 1000 rows per species of 20 real plants (maize: 520 scanned plants; sorghum: 51 scans and
+their replicas). They are split by plant, 75 % for fine-tuning and 25 % held out:
+`data_split/e10_real_split_field1000.csv` (maize) and `data_split/e10_real_split_sorghum_field1000.csv` (sorghum).
 
 Each species has 15,000 plants with ten views each, split 70/15/15 by plant (10,500 / 2,250 / 2,250).
 `data_split/assignment.csv` records the sorghum split; the maize split ships with the data
@@ -81,7 +88,15 @@ torchrun --standalone --nproc_per_node=2 train_row_4m.py --config configs/config
 
 # fine-tuning the row model on 75 % of the real plants (one GPU)
 python train_real_rows.py --species maize --init maize_row_ft_e1:checkpoints/checkpoint_epoch_100.pth --run maize_real_ft
+
+# the same on the field rows; the sorghum run also learns a leaf count (empty leaf slots trained to zero length)
+# and sees single-stream batches half the time
+python train_real_rows.py --species maize --source field1000 --run maize_real_ft_f1000 --epochs 30
+python train_real_rows.py --species sorghum --source field1000 --run sorghum_real_ft_f1000_count2 --epochs 30 \
+    --count-slots 1 --empty-weight 0.3 --source-mix 0.5
 ```
+
+Every setting a real-row run used is recorded in its `config.json` under `real_finetune`.
 
 Runs write to `outputs/<run>/` (`checkpoints/`, `best_model.pth`, `config.json`, `training_history.json`)
 and resume from `checkpointing.resume`. Ablation arms are compared at their last checkpoint
@@ -122,6 +137,9 @@ python eval/eval_rgb2pc_quant.py --checkpoint outputs/4m_distill_15k_all_d2/best
 python eval/eval_row.py --species sorghum --run sorghum_row_ft --ckpt checkpoints/checkpoint_epoch_100.pth --split test \
     --out reports/row_sorghum_ft_test
 python eval/eval_real_rows.py --species maize --out reports/real_rows_maize
+python eval/eval_real_rows.py --species sorghum --source field1000 --plants-file data_split/e10_real_split_sorghum_field1000.csv \
+    --models sorghum_real_ft_f1000_count2:best_model.pth sorghum_row_ft:checkpoints/checkpoint_epoch_100.pth \
+    --out reports/field_sorghum
 ```
 
 The probe is a ridge regression on frozen features: one deterministic view per plant, the standardiser
